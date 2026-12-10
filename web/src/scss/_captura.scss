@@ -1,0 +1,46 @@
+body[data-vista='aplicacion'] .captura {
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  display: grid;
+  gap: 1rem;
+  min-inline-size: 0;
+  max-inline-size: 64rem;
+  margin-inline: auto;
+  &__visor {
+    background: #10243a;
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    max-block-size: 55dvh;
+    min-inline-size: 0;
+  }
+  &__video {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    // Coordenadas sin espejo: coincidirán con el futuro análisis de cruces.
+    transform: none;
+  }
+  &__controles {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+    .boton { min-block-size: 3rem; }
+    @media (min-width: 40rem) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  &__estado { margin: 0; color: var(--texto-suave); }
+  &__estado--error { color: var(--peligro); }
+  &__resultado {
+    margin: 0;
+    img { display: block; max-inline-size: 100%; max-block-size: 35dvh; object-fit: contain; border-radius: 12px; }
+    figcaption { margin-block-start: 0.5rem; color: var(--texto-suave); font-size: 0.875rem; }
+  }
+}
+
+body[data-vista='aplicacion'] .captura__seleccion {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  select { inline-size: 100%; min-inline-size: 0; min-block-size: 3rem; }
+  @media (min-width: 40rem) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

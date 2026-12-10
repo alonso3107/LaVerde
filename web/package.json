@@ -1,0 +1,15 @@
+{
+  "name": "laverde-web",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Interfaz CSR del prototipo local: HTML, SCSS modular y JavaScript en módulos, sin framework.",
+  "type": "module",
+  "scripts": {
+    "build": "node construir.mjs",
+    "test": "node --test 'test/*.test.mjs'"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12",
+    "sass": "1.105.2"
+  }
+}

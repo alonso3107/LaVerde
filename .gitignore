@@ -1,0 +1,26 @@
+/.runtime/
+**/.DS_Store
+/evidencias/
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.example.tfvars
+**/.terraform/
+**/__pycache__/
+**/*.py[cod]
+**/.venv/
+# Inventarios y configuraciones generadas con datos de la cuenta AWS real.
+/cloud/opentofu/adopcion-ec2/
+/cloud/opentofu/inventario/
+/cloud/validar_recuperacion.sh
+
+# Salida de compilación del frontend
+/web/publico/

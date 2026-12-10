@@ -1,0 +1,19 @@
+{
+  "name": "laverde-api",
+  "version": "0.3.0",
+  "private": true,
+  "description": "API local del prototipo de Minera La Verde: sesión HttpOnly, catálogo sintético, guardias, eventos y presencia sobre PostgreSQL.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs'",
+    "start": "node src/server.mjs",
+    "migrar": "node src/db/migrar.mjs",
+    "sembrar": "node src/db/sembrar.mjs"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}

@@ -1,0 +1,57 @@
+name: CI del prototipo
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pruebas:
+    name: API, web, visión y PostgreSQL aislado
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - name: Obtener el código
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Preparar Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Preparar Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Instalar PostgreSQL 18 para pruebas aisladas
+        run: brew list --versions postgresql@18 || brew install postgresql@18
+      - name: Instalar dependencias fijadas
+        run: |
+          npm ci --prefix api
+          npm ci --prefix web
+          python -m pip install --require-hashes --only-binary=:all: -r vision/requirements-cpu.lock.txt -r vision/requirements-test.lock.txt
+      - name: Verificar modelos públicos
+        run: python ci/preparar_modelos.py
+      - name: Probar interfaz
+        run: npm test --prefix web
+      - name: Probar API sin base externa
+        working-directory: api
+        run: node --test test/unidad.test.mjs test/vision.test.mjs
+      - name: Probar pipeline Python
+        run: PYTHONPATH=vision/src python -m unittest discover -s vision/tests -v
+      - name: Probar PostgreSQL y cadena facial con datos ficticios
+        run: |
+          pg_bin="$(brew --prefix postgresql@18)/bin"
+          "$pg_bin/postgres" --version | grep -E '^postgres \(PostgreSQL\) 18\.'
+          PYTHONPATH=vision/src python api/test/soporte/ejecutar_pg_aislado.py \
+            --pg-bin "$pg_bin" --node "$(command -v node)" \
+            --evidencia "$RUNNER_TEMP/laverde-ci" --vision-real

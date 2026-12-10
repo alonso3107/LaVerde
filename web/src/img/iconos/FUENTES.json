@@ -1,0 +1,53 @@
+{
+  "biblioteca": "Tabler Icons",
+  "version": "3.34.1",
+  "licencia": "MIT",
+  "consulta": "2026-10-20",
+  "archivos": [
+    {
+      "archivo": "chevron-right.svg",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/v3.34.1/icons/outline/chevron-right.svg",
+      "sha256": "00e81f3a02f69089a08d5021086bf9ac1464f4ba514773908f66f777dbf9adb0"
+    },
+    {
+      "archivo": "list-details.svg",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/v3.34.1/icons/outline/list-details.svg",
+      "sha256": "bbb4a274868fb6aabf1a8bf2cec53a44319d7ec2afca952eabe812e1269ebf3d"
+    },
+    {
+      "archivo": "users.svg",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/v3.34.1/icons/outline/users.svg",
+      "sha256": "c79f85681fe557f28ee516dc7585bc54f7534eb82ab60fd42ad33efcd42fdd7a"
+    },
+    {
+      "archivo": "file-text.svg",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/v3.34.1/icons/outline/file-text.svg",
+      "sha256": "5a507e45f809734928f827d960a310e7eb5ac64a62d3aba6400a1467abfa2763"
+    },
+    {
+      "archivo": "logout.svg",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/v3.34.1/icons/outline/logout.svg",
+      "sha256": "6b88ffac2b3d977edc5f597738cf17f53f356457b940966e095097c420e65193"
+    },
+    {
+      "archivo": "search.svg",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/v3.34.1/icons/outline/search.svg",
+      "sha256": "383fab23bc3ce760f47be13a055f28256a68469fb4cf9d8ca33fcb09bcd53f51"
+    },
+    {
+      "archivo": "user.svg",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/v3.34.1/icons/outline/user.svg",
+      "sha256": "d3ef20fbd4eb1eb2d7b03f6c5180ce07bb259188b2f6f3aa1ab708b4a93a5d88"
+    },
+    {
+      "archivo": "circle-check.svg",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/v3.34.1/icons/outline/circle-check.svg",
+      "sha256": "f0f158c6028e8de9560c183971f31c5c22bc31c073c5c7bc600cb93d1099a541"
+    },
+    {
+      "archivo": "info-circle.svg",
+      "url": "https://raw.githubusercontent.com/tabler/tabler-icons/v3.34.1/icons/outline/info-circle.svg",
+      "sha256": "4ec9a20592f2de6ae26dd315885ce7419a9b0bd8bcafee7c1276b773fae4cc67"
+    }
+  ]
+}

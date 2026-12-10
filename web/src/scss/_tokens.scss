@@ -1,0 +1,63 @@
+// Paleta 60-30-10 del informe (continuidad/herramientas/drawio_figs/dio.py):
+// neutros como base, azul de estructura y naranja de acento. Rojo, ámbar y verde solo para estados.
+$azul: #1565c0;
+$azul-claro: #dbeafe;
+$naranja: #e8730c;
+$naranja-texto: #a64b00;
+$rojo: #c62828;
+$rojo-claro: #fde3e1;
+$verde: #2f7d32;
+$verde-claro: #d3f9d8;
+$ambar: #8a5a00;
+$ambar-claro: #fff3c4;
+
+:root {
+  --fondo: #f5f6f8;
+  --superficie: #ffffff;
+  --texto: #1e1e1e;
+  --texto-suave: #4a4f55;
+  --borde: #c4c9d0;
+  --estructura: #{$azul};
+  --estructura-suave: #{$azul-claro};
+  --acento: #{$naranja};
+  --accion: #{$naranja-texto};
+  --accion-texto: #ffffff;
+  --peligro: #{$rojo};
+  --peligro-suave: #{$rojo-claro};
+  --ok: #{$verde};
+  --ok-suave: #{$verde-claro};
+  --aviso: #{$ambar};
+  --aviso-suave: #{$ambar-claro};
+  --foco: #{$azul};
+  --radio: 8px;
+  --tactil: 48px;
+  --tactil-principal: 56px;
+  --espacio-1: 0.25rem;
+  --espacio-2: 0.5rem;
+  --espacio-3: 1rem;
+  --espacio-4: 1.5rem;
+  --espacio-5: 2.5rem;
+  --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+// Tema oscuro para la guardia de noche.
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #121417;
+    --superficie: #1c1f24;
+    --texto: #f1f3f5;
+    --texto-suave: #b8bec6;
+    --borde: #48505a;
+    --estructura: #8ab8f0;
+    --estructura-suave: #1d2f45;
+    --accion: #f08a2c;
+    --accion-texto: #121417;
+    --peligro: #ff8a80;
+    --peligro-suave: #3d1c1a;
+    --ok: #7fd18b;
+    --ok-suave: #173322;
+    --aviso: #ffd166;
+    --aviso-suave: #3a3016;
+    --foco: #8ab8f0;
+  }
+}

@@ -1,0 +1,20 @@
+ARG PYTHON_IMAGE
+FROM ${PYTHON_IMAGE} AS base
+RUN apt-get update && apt-get install -y --no-install-recommends libglib2.0-0 libgomp1 libstdc++6 && rm -rf /var/lib/apt/lists/*
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HOME=/tmp
+
+FROM base AS dependencias
+COPY requirements-cpu.lock.txt requirements-http.lock.txt /locks/
+RUN python -m venv /opt/venv && /opt/venv/bin/pip install --no-cache-dir --only-binary=:all: --require-hashes -r /locks/requirements-cpu.lock.txt -r /locks/requirements-http.lock.txt
+
+FROM base AS runtime
+ENV PATH=/opt/venv/bin:$PATH PYTHONPATH=/app/vision/src
+WORKDIR /app
+COPY --from=dependencias /opt/venv /opt/venv
+RUN mkdir -p /app/vision && chown -R 1000:1000 /app/vision
+COPY --chown=1000:1000 src /app/vision/src
+COPY --chown=1000:1000 recursos.lock.json /app/vision/recursos.lock.json
+USER 1000:1000
+RUN python -c "import json, cv2, numpy, fastapi, uvicorn; from laverde_vision.servidor import crear_app; d = json.loads(open('/app/vision/recursos.lock.json').read()); assert len(d['modelos']) == 2"
+# Pesos verificados y token se montan al arrancar; sin fotos, claves o galería en la imagen.
+CMD ["python", "-m", "laverde_vision.servir", "--token-file", "/run/vision.token", "--modelos", "/modelos", "--host", "127.0.0.1", "--port", "8000"]

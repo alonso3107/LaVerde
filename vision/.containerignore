@@ -1,0 +1,9 @@
+*
+!Containerfile
+!requirements-cpu.lock.txt
+!requirements-http.lock.txt
+!recursos.lock.json
+!src
+!src/**
+**/__pycache__
+**/*.pyc

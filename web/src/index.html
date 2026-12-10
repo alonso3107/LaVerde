@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Minera La Verde · Registro de guardia</title>
+  <link rel="stylesheet" href="/css/app.css">
+  <script type="module" src="/js/app.mjs"></script>
+</head>
+<body data-vista="inicio">
+  <a class="saltar" href="#contenido">Ir al contenido</a>
+  <header class="cabecera">
+    <p class="cabecera__marca">Minera La Verde <span class="cabecera__entorno">Prototipo local · datos ficticios</span></p>
+    <nav class="cabecera__sesion" id="sesion" aria-label="Sesión" hidden>
+      <span id="sesion-usuario"></span>
+      <button type="button" class="boton boton--secundario" id="cerrar-sesion">Cerrar sesión</button>
+    </nav>
+  </header>
+  <main id="contenido" tabindex="-1">
+    <p class="estado-carga" role="status">Cargando…</p>
+  </main>
+  <div class="anuncio" id="anuncio" role="status" aria-live="polite"></div>
+  <noscript><p class="aviso aviso--error">Esta aplicación necesita JavaScript.</p></noscript>
+</body>
+</html>
